@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Приглашение для Жанель</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Georgia", "Times New Roman", serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(255, 205, 220, 0.35), transparent 35%),
+        linear-gradient(135deg, #2b0f1f, #4b1f33, #1b0b18);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255, 190, 210, 0.55);
+      animation: floatUp 8s linear infinite;
+      font-size: 18px;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(110vh) scale(0.8);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: 1;
+      }
+
+      to {
+        transform: translateY(-10vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 32px;
+      padding: 42px 34px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      animation: appear 1.2s ease forwards;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .small-title {
+      font-size: 16px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffd3df;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 7vw, 68px);
+      line-height: 1.05;
+      margin-bottom: 22px;
+      color: #fff4f7;
+      text-shadow: 0 0 28px rgba(255, 185, 210, 0.45);
+    }
+
+    .text {
+      font-size: 20px;
+      line-height: 1.7;
+      color: #ffe9ef;
+      margin-bottom: 30px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-size: 17px;
+      transition: 0.3s ease;
+      margin: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7aa8, #ffc2d5);
+      color: #3b1022;
+      font-weight: bold;
+      box-shadow: 0 12px 30px rgba(255, 122, 168, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(255, 122, 168, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .form {
+      margin-top: 28px;
+      text-align: left;
+      display: grid;
+      gap: 18px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      color: #ffd7e2;
+      font-size: 16px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #ffadc8;
+      box-shadow: 0 0 0 3px rgba(255, 173, 200, 0.18);
+    }
+
+    select option {
+      color: #2b0f1f;
+    }
+
+    textarea {
+      resize: none;
+      min-height: 90px;
+    }
+
+    .places {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .place-option {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 22px;
+      padding: 16px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+      color: #fff;
+      user-select: none;
+    }
+
+    .place-option:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .place-option.active {
+      background: linear-gradient(135deg, #ff7aa8, #ffc2d5);
+      color: #3b1022;
+      font-weight: bold;
+      box-shadow: 0 12px 30px rgba(255, 122, 168, 0.25);
+    }
+
+    .result {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffe9ef;
+      line-height: 1.6;
+      text-align: left;
+      font-size: 16px;
+    }
+
+    .warning {
+      color: #ffd3df;
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      color: rgba(255, 235, 242, 0.78);
+      font-size: 14px;
+    }
+
+    .music-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 5;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+    }
+
+    .music-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 32px 22px;
+        border-radius: 26px;
+      }
+
+      .text {
+        font-size: 18px;
+      }
+
+      .places {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
+        margin: 8px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <audio id="music" loop>
+    <source src="aikyn-zhalgyz-sen.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button class="music-btn" id="musicBtn">🎵 Включить музыку</button>
+
+  <main class="page">
+    <section class="card" id="introCard">
+      <div class="small-title">Специальное приглашение</div>
+
+      <h1>Жанель, привет 💌</h1>
+
+      <p class="text">
+        У меня есть для тебя одно маленькое, но очень приятное приглашение.
+        Я хотел сделать это не просто сообщением, а чуть красивее.
+      </p>
+
+      <button class="btn btn-primary" id="openBtn">Открыть приглашение</button>
+    </section>
+
+    <section class="card hidden" id="inviteCard">
+      <div class="small-title">Для Жанель</div>
+
+      <h1>Пойдёшь со мной на свидание?</h1>
+
+      <p class="text">
+        Хочу провести с тобой приятный и уютный вечер, для нас двоих.
+      </p>
+
+      <div class="form">
+        <div class="field">
+          <label for="date">Выбери дату, когда тебе удобно:</label>
+          <input type="date" id="date" />
+        </div>
+
+        <div class="field">
+          <label for="time">Выбери время:</label>
+          <input type="time" id="time" />
+        </div>
+
+        <div class="field">
+          <label>Выбери формат свидания:</label>
+
+          <div class="places">
+            <div class="place-option" data-place="Кино 🎬">Кино 🎬</div>
+            <div class="place-option" data-place="Кафе ☕">Кафе ☕</div>
+            <div class="place-option" data-place="Домашняя посиделка у меня 🏠">Домашняя посиделка 🏠</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="comment">Можешь оставить маленький комментарий:</label>
+          <textarea id="comment" placeholder="Например: хочу вечером, после учёбы/работы..."></textarea>
+        </div>
+      </div>
+
+      <div id="result" class="result hidden"></div>
+
+      <button class="btn btn-primary" id="yesBtn">Да, я согласна ❤️</button>
+      <button class="btn btn-secondary" id="reasonBtn">Почему именно я?</button>
+
+      <p class="warning" id="warning"></p>
+
+      <p class="footer-note">
+        P.S. Йоу, старался ради тебя красотка.
+      </p>
+    </section>
+
+    <section class="card hidden" id="finalCard">
+      <div class="small-title">Ура</div>
+
+      <h1>Твой ответ почти у меня ❤️</h1>
+
+      <p class="text">
+        Я скопировал сообщение в буфер обмена и открыл Telegram.
+        Просто вставь сообщение в чат и отправь его мне.
+      </p>
+
+      <button class="btn btn-primary" onclick="window.location.href='https://t.me/Manat_bob'">
+        Открыть Telegram ещё раз
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const introCard = document.getElementById("introCard");
+    const inviteCard = document.getElementById("inviteCard");
+    const finalCard = document.getElementById("finalCard");
+
+    const openBtn = document.getElementById("openBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const reasonBtn = document.getElementById("reasonBtn");
+
+    const dateInput = document.getElementById("date");
+    const timeInput = document.getElementById("time");
+    const commentInput = document.getElementById("comment");
+
+    const result = document.getElementById("result");
+    const warning = document.getElementById("warning");
+
+    const music = document.getElementById("music");
+    const musicBtn = document.getElementById("musicBtn");
+
+    let selectedPlace = "";
+
+    openBtn.addEventListener("click", () => {
+      introCard.classList.add("hidden");
+      inviteCard.classList.remove("hidden");
+    });
+
+    document.querySelectorAll(".place-option").forEach(option => {
+      option.addEventListener("click", () => {
+        document.querySelectorAll(".place-option").forEach(item => {
+          item.classList.remove("active");
+        });
+
+        option.classList.add("active");
+        selectedPlace = option.dataset.place;
+
+        updatePreview();
+      });
+    });
+
+    dateInput.addEventListener("input", updatePreview);
+    timeInput.addEventListener("input", updatePreview);
+    commentInput.addEventListener("input", updatePreview);
+
+    reasonBtn.addEventListener("click", () => {
+      result.classList.remove("hidden");
+      result.innerHTML = `
+        <strong>Почему именно ты?</strong><br><br>
+        А кто если не ты?
+      `;
+    });
+
+    yesBtn.addEventListener("click", async () => {
+      const date = dateInput.value;
+      const time = timeInput.value;
+      const comment = commentInput.value.trim();
+
+      if (!date || !time || !selectedPlace) {
+        warning.textContent = "Пожалуйста, выбери дату, время и формат свидания 💌";
+        return;
+      }
+
+      warning.textContent = "";
+
+      const formattedDate = formatDate(date);
+
+      const plainMessage =
+        `Привет! Я согласна на свидание ❤️\n\n` +
+        `Дата: ${formattedDate}\n` +
+        `Время: ${time}\n` +
+        `Формат: ${selectedPlace}\n` +
+        (comment ? `Комментарий: ${comment}\n` : "");
+
+      try {
+        await navigator.clipboard.writeText(plainMessage);
+      } catch (error) {
+        console.log("Не удалось скопировать сообщение автоматически.");
+      }
+
+      inviteCard.classList.add("hidden");
+      finalCard.classList.remove("hidden");
+
+      setTimeout(() => {
+        window.location.href = "https://t.me/Manat_bob";
+      }, 900);
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play();
+        musicBtn.textContent = "⏸ Остановить музыку";
+      } else {
+        music.pause();
+        musicBtn.textContent = "🎵 Включить музыку";
+      }
+    });
+
+    function updatePreview() {
+      const date = dateInput.value;
+      const time = timeInput.value;
+      const comment = commentInput.value.trim();
+
+      if (!date && !time && !selectedPlace && !comment) {
+        return;
+      }
+
+      result.classList.remove("hidden");
+
+      result.innerHTML = `
+        <strong>Предпросмотр ответа:</strong><br><br>
+        Дата: ${date ? formatDate(date) : "пока не выбрана"}<br>
+        Время: ${time || "пока не выбрано"}<br>
+        Формат: ${selectedPlace || "пока не выбран"}<br>
+        ${comment ? "Комментарий: " + escapeHtml(comment) : ""}
+      `;
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      return date.toLocaleDateString("ru-RU", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function createHearts() {
+      const heartsContainer = document.getElementById("hearts");
+
+      for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "❤";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDelay = Math.random() * 8 + "s";
+        heart.style.animationDuration = 6 + Math.random() * 6 + "s";
+        heart.style.fontSize = 12 + Math.random() * 22 + "px";
+
+        heartsContainer.appendChild(heart);
+      }
+    }
+
+    createHearts();
+  </script>
+</body>
+</html>
